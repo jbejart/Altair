@@ -1,18 +1,17 @@
 # Altair: A mobile application for cellular network coverage assessment through mobile crowdsensing
 
-Altair is an open-source Android application for cellular network coverage assessment through mobile crowdsensing.
+Altair is an open-source Android application for collecting and mapping cellular radio measurements with commercial smartphones.
 
-The application collects radio key performance indicators (KPIs), including Reference Signal Received Power (RSRP), Reference Signal Received Quality (RSRQ), and Received Signal Strength Indicator (RSSI), together with geographic location, timestamp, network technology, operator information, cell information, and technical device metadata.
+The application records Reference Signal Received Power (RSRP), Reference Signal Received Quality (RSRQ), and Received Signal Strength Indicator (RSSI), together with geographic coordinates, timestamps, network technology, operator and cell information, and device metadata.
 
-The complete Android Studio project is located in the `src/` directory. The processed smartphone and NEMO reference measurements, together with the analysis notebook used for the controlled LTE validation campaign, are available in the `data/` directory.
+The [src/](src/) directory contains the Android Studio project. The [data/](data/) directory contains individual smartphone and NEMO measurement records, the Python analysis script, and the tables and figure from a stationary outdoor LTE campaign in Arequipa, Peru.
 
 ## Main features
 
-- Collection of LTE and supported 5G NR radio measurements.
-- Collection of RSRP, RSRQ, RSSI, and other available radio parameters.
+- Periodic collection of LTE and supported 5G NR radio measurements.
+- Recording of RSRP, RSRQ, RSSI, and other radio parameters available on the device.
 - GPS-based georeferencing of measurements.
-- Periodic cellular measurement acquisition.
-- Local storage and export in CSV format.
+- Local storage and CSV export.
 - Optional upload to Firebase Firestore.
 - Map-based visualization of collected measurements.
 - Measurement history and basic statistics.
@@ -34,132 +33,118 @@ Altair/
 │   └── gradlew.bat
 └── data/
     ├── README.md
-    ├── nemo_measurements_aligned.csv
-    ├── Altair_measurements_aligned.csv
-    └── FILTERING.ipynb
+    ├── altair_measurements.csv
+    ├── nemo_measurements.csv
+    ├── analyze.py
+    ├── point_summary.csv
+    ├── comparison_metrics.csv
+    └── Fig4.png
 ```
 
 ## Requirements
 
 - Android Studio
 - Android SDK
-- Gradle
+- Gradle (wrapper included in `src/`)
 - Google Play Services
 - Android smartphone with cellular and location capabilities
 
-The availability of individual radio parameters depends on the Android version, chipset, modem, manufacturer, and device implementation.
+The availability of individual radio parameters depends on the Android version, chipset, modem, and manufacturer implementation.
 
 ## Opening the Android project
 
-Clone the repository:
+Clone the repository and enter the Android project directory:
 
 ```bash
 git clone https://github.com/jbejart/Altair.git
 cd Altair/src
 ```
 
-Open the `src/` directory in Android Studio and allow Gradle to synchronize the project dependencies.
+Open this directory in Android Studio and allow Gradle to synchronize the project dependencies. Connect a compatible Android smartphone and run the application from Android Studio.
 
-Connect a compatible Android smartphone and run the application from Android Studio.
-
-On Windows, the Gradle project can be checked from the `src/` directory with:
+On Windows, run the following commands from `src/` to list the Gradle tasks and generate a debug build:
 
 ```powershell
 .\gradlew.bat tasks
-```
-
-A debug build can be generated with:
-
-```powershell
 .\gradlew.bat assembleDebug
 ```
 
-A local Android SDK configuration must be available through `ANDROID_HOME` or a local `src/local.properties` file.
+Configure the local Android SDK through `ANDROID_HOME` or `src/local.properties`.
 
 ## Firebase configuration
 
-The repository does not include `google-services.json`.
-
-Users who want to enable optional Firebase Firestore uploads must provide their own Firebase project configuration file at:
+To enable optional Firebase Firestore uploads, provide your own Firebase project configuration file at:
 
 ```text
 src/app/google-services.json
 ```
 
-This file is intentionally excluded from version control.
-
-Altair does not require user registration or authentication and does not store names, email addresses, phone numbers, or other direct user identifiers.
+This file is excluded from version control. Users can collect measurements without creating an Altair account.
 
 ## Measurement record format
 
-Version v1.1.0 uses a shared schema of 90 top-level fields for new LTE and 5G NR measurement records. The local CSV contains the same field names and values as the document prepared for Firestore. Unavailable or technology-specific values are empty in CSV and `null` in Firestore. The `neighbors` field is stored as JSON in CSV and as an array of maps in Firestore.
+The Android application code in `v1.1.0` uses a shared schema of 90 top-level fields for new LTE and 5G NR measurement records. The local CSV uses the same field names as the document prepared for Firestore. Unavailable or technology-specific values are empty in the CSV and represented as `null` in Firestore. The `neighbors` field is stored as JSON in the CSV and as an array of maps in Firestore.
 
-Existing local CSV files are migrated to the shared header, retaining their recorded values and leaving newly introduced fields empty. Previously stored Firestore documents are not modified. The processed validation datasets in `data/` have their own aggregated format and are not expected to contain these 90 columns.
+When Altair migrates an existing local CSV to the shared header, it preserves the recorded values and leaves newly introduced fields empty. This migration applies only to local CSV files.
+
+In the public campaign data, `altair_measurements.csv` contains one row per smartphone record and omits four user identity fields. The NEMO input file uses its own column layout. Point-level averages and comparison metrics are provided separately in the output tables.
 
 ## Basic usage
 
 1. Install and open Altair on a compatible Android smartphone.
 2. Grant the requested location and phone permissions.
 3. Start a measurement campaign.
-4. Collect measurements along the selected route or measurement area.
-5. Review the collected measurements and basic statistics.
-6. Export the local CSV file for external analysis.
+4. Collect measurements at the selected locations or along a route.
+5. Review the measurements on the map or in the measurement history.
+6. Export the local CSV for external analysis.
 7. Stop the measurement service when the campaign is complete.
 
-## Validation data
+## Stationary outdoor LTE campaign
 
-The processed measurements and analysis scripts used for the validation campaign are available in the `data/` directory:
+Six Android smartphones running Altair and a Keysight Anite NEMO Invex reference system recorded LTE measurements at 18 stationary outdoor points (P01–P18) on the Universidad Nacional de San Agustín campus in Arequipa, Peru. The campaign illustrates how Altair operates in the field and provides an exploratory comparison of RSRP, RSRQ, and RSSI with the NEMO reference.
 
-- `Altair_measurements_aligned.csv`: Processed smartphone crowdsensing measurements.
-- `nemo_measurements_aligned.csv`: Processed reference measurements from the Anite NEMO Invex system.
-- `FILTERING.ipynb`: Jupyter Notebook containing the data filtering steps, the statistical evaluation (Bias, MAE, RMSE, r), and the generation of comparative KPI plots (RSRP, RSRQ, RSSI) between the Altair-enabled smartphones and the NEMO reference system.
+| File | Contents |
+| --- | --- |
+| [altair_measurements.csv](data/altair_measurements.csv) | Individual smartphone measurement records used as input to the analysis. |
+| [nemo_measurements.csv](data/nemo_measurements.csv) | Individual NEMO reference records in semicolon-delimited format. |
+| [analyze.py](data/analyze.py) | Python script that assigns records to the scheduled two-minute visits and generates the tables and figure. |
+| [point_summary.csv](data/point_summary.csv) | 108 rows, one per point and handset, with record counts, means, and sample standard deviations for Altair and NEMO. |
+| [comparison_metrics.csv](data/comparison_metrics.csv) | 21 comparisons covering three indicators for each handset and for the six-handset average. Reports bias, MAE, RMSE, and Pearson correlation. |
+| [Fig4.png](data/Fig4.png) | Point-by-point comparison of RSRP, RSRQ, and RSSI for NEMO, the six individual handsets, and their average. |
 
-The CSV datasets contain measurements grouped by device and acquisition interval, including:
+### Reproducing the tables and Figure 4
 
-- Mean and standard deviation of RSRP, RSRQ, and RSSI.
-- Mean latitude and longitude.
-- Anonymized device labels.
-- Measurement time intervals.
+From the repository root, run:
 
-Both datasets contain processed, aggregated, and aligned results to enable benchmarking. They are not the original raw CSV files exported directly by the Android application or the NEMO system.
+```bash
+cd data
+python -m pip install pandas numpy matplotlib
+python analyze.py
+```
 
-Additional information is available in [`data/README.md`](data/README.md).
+The script reads the two input CSVs and writes `point_summary.csv`, `comparison_metrics.csv`, and `Fig4.png` in the same directory, replacing existing copies of those outputs.
+
+The [campaign README](data/README.md) documents the measurement windows, record counts, handset labels, metric definitions, and interpretation of the error bars in Figure 4.
 
 ## Scientific use
 
-Altair is intended for academic, experimental, and exploratory studies of cellular network coverage using commercial Android smartphones.
+Altair supports academic, experimental, and exploratory studies of cellular network coverage using commercial Android smartphones. Measurements may vary across devices because of differences in antennas, chipsets, modems, firmware, Android versions, and manufacturer reporting mechanisms.
 
-Altair is not intended to replace calibrated professional drive-test equipment. Measurements may vary between smartphones because of differences in antennas, chipsets, modems, firmware, Android versions, and manufacturer reporting mechanisms.
+The comparison presented here covers stationary outdoor LTE measurements. Mobile drive tests and 5G NR performance were outside the scope of this campaign.
 
 ## Version
 
-The current repository release is:
-
-```text
-v1.1.1
-```
-
-Release v1.1.1 updates the datasets and documentation; the application code remains unchanged from v1.1.0.
-
-The preceding release, v1.1.0, is permanently archived in [Zenodo](https://doi.org/10.5281/zenodo.23653192). The DOI for v1.1.1 will be added after its Zenodo record is available.
+Repository version `v1.1.2` includes the stationary outdoor LTE campaign records, the Python analysis script, the summary tables, Figure 4, and the accompanying documentation. The Android application code is from `v1.1.0`.
 
 ## Citation
 
-If you use Altair in academic work, please cite the software and the associated SoftwareX publication.
-
-Archived software DOI for v1.1.0 (preceding release):
-
-https://doi.org/10.5281/zenodo.23653192
+For studies using the stationary LTE campaign data or reproducing Figure 4, cite Altair `v1.1.2` using its version-specific Zenodo DOI. See the [Altair v1.1.2 release notes](https://github.com/jbejart/Altair/releases/tag/v1.1.2) for citation details.
 
 ## License
 
 Altair is distributed under the [MIT License](LICENSE.txt).
 
-Copyright © 2026:
-
-- Jairo Jorge Bejar Torreblanca
-- Alexandra Judith Benavente Vera
-- Alberth Ronal Tamo Calla
+Copyright © 2026 Jairo Jorge Bejar Torreblanca, Alexandra Judith Benavente Vera, and Alberth Ronal Tamo Calla.
 
 ## Software authors and contributors
 
@@ -167,13 +152,11 @@ Copyright © 2026:
 - Alexandra Judith Benavente Vera
 - Alberth Ronal Tamo Calla
 
-## Associated publication
-
-The software is associated with the SoftwareX manuscript:
+## Associated manuscript
 
 **Altair: A mobile crowdsensing application for cellular network coverage assessment**
 
-Authors:
+Manuscript for *SoftwareX* by:
 
 - Jairo Jorge Bejar Torreblanca
 - Alexandra Judith Benavente Vera
@@ -182,15 +165,13 @@ Authors:
 
 ## Contact
 
-For questions related to the software or associated publication:
-
 **Corresponding author**
 
 Jairo Jorge Bejar Torreblanca  
 Universidad Nacional de San Agustín de Arequipa  
 Email: jbejart@unsa.edu.pe
 
-Additional authors:
+**Additional authors**
 
 - Alexandra Judith Benavente Vera — abenaventev@unsa.edu.pe
 - Alberth Ronal Tamo Calla — atamo@unsa.edu.pe
