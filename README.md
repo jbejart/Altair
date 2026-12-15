@@ -53,7 +53,7 @@ The availability of individual radio parameters depends on the Android version, 
 
 ## Opening the Android project
 
-Clone the repository and enter the Android project directory:
+Clone the repository and enter the Android project directory.
 
 ```bash
 git clone https://github.com/jbejart/Altair.git
@@ -62,7 +62,7 @@ cd Altair/src
 
 Open this directory in Android Studio and allow Gradle to synchronize the project dependencies. Connect a compatible Android smartphone and run the application from Android Studio.
 
-On Windows, run the following commands from `src/` to list the Gradle tasks and generate a debug build:
+On Windows, run the following commands from `src/` to list the Gradle tasks and generate a debug build.
 
 ```powershell
 .\gradlew.bat tasks
@@ -73,7 +73,7 @@ Configure the local Android SDK through `ANDROID_HOME` or `src/local.properties`
 
 ## Firebase configuration
 
-To enable optional Firebase Firestore uploads, provide your own Firebase project configuration file at:
+To enable optional Firebase Firestore uploads, provide your own Firebase project configuration file at the following path.
 
 ```text
 src/app/google-services.json
@@ -87,7 +87,7 @@ The Android application code in `v1.1.0` uses a shared schema of 90 top-level fi
 
 When Altair migrates an existing local CSV to the shared header, it preserves the recorded values and leaves newly introduced fields empty. This migration applies only to local CSV files.
 
-In the public campaign data, `altair_measurements.csv` contains 2,516 smartphone records and omits four user identity fields. `nemo_measurements.csv` contains 3,321 reference records and uses its own column layout. Both input files contain only records within the 18 scheduled two-minute measurement windows. Point-level averages and comparison metrics are provided separately in the output tables.
+In the public campaign data, `altair_measurements.csv` contains 2,516 smartphone records and omits four user identity fields. `nemo_measurements.csv` contains 3,321 reference records and uses its own column layout. Both input files contain the records used for the analysis of the 18 stationary measurement points. Point-level averages and comparison metrics are provided separately in the output tables.
 
 ## Basic usage
 
@@ -105,16 +105,16 @@ Six Android smartphones running Altair and a Keysight Anite NEMO Invex reference
 
 | File | Contents |
 | --- | --- |
-| [altair_measurements.csv](data/altair_measurements.csv) | 2,516 individual smartphone measurement records within the 18 scheduled two-minute windows, used as input to the analysis. |
-| [nemo_measurements.csv](data/nemo_measurements.csv) | 3,321 individual NEMO reference records within the same measurement windows, in semicolon-delimited format. |
-| [analyze.py](data/analyze.py) | Python script that assigns records to the scheduled two-minute visits and generates the tables and figure. |
+| [altair_measurements.csv](data/altair_measurements.csv) | 2,516 individual smartphone measurement records from the 18 stationary points, used as input to the analysis. |
+| [nemo_measurements.csv](data/nemo_measurements.csv) | 3,321 individual NEMO reference records from the 18 stationary points, in comma-delimited format. |
+| [analyze.py](data/analyze.py) | Python script that assigns records to the stationary points and generates the tables and figure. |
 | [point_summary.csv](data/point_summary.csv) | 108 rows, one per point and handset, with record counts, means, and sample standard deviations for Altair and NEMO. |
 | [comparison_metrics.csv](data/comparison_metrics.csv) | 21 comparisons covering three indicators for each handset and for the six-handset average. Reports bias, MAE, RMSE, and Pearson correlation. |
 | [Fig4.png](data/Fig4.png) | Point-by-point comparison of RSRP, RSRQ, and RSSI for NEMO, the six individual handsets, and their average. |
 
 ### Reproducing the tables and Figure 4
 
-From the repository root, run:
+From the repository root, run the following commands.
 
 ```bash
 cd data
@@ -124,7 +124,7 @@ python analyze.py
 
 The script reads the two input CSVs and writes `point_summary.csv`, `comparison_metrics.csv`, and `Fig4.png` in the same directory, replacing existing copies of those outputs.
 
-The [campaign README](data/README.md) documents the measurement windows, record counts, handset labels, metric definitions, and interpretation of the error bars in Figure 4.
+The [campaign README](data/README.md) documents the record counts, handset labels, metric definitions, and interpretation of the error bars in Figure 4.
 
 ## Scientific use
 
@@ -134,11 +134,11 @@ The comparison presented here covers stationary outdoor LTE measurements. Mobile
 
 ## Version
 
-Repository version `v1.1.3` provides the stationary outdoor LTE campaign input files restricted to the 18 scheduled two-minute measurement windows: 2,516 Altair records and 3,321 NEMO records. It also includes the Python analysis script, the summary tables, Figure 4, and the accompanying documentation. The Android application code is from `v1.1.0`.
+Repository version `v1.1.4` provides the stationary outdoor LTE campaign input files containing 2,516 Altair records and 3,321 NEMO records from the 18 measurement points. It also includes the Python analysis script, the summary tables, Figure 4, and the accompanying documentation. The Android application code is from `v1.1.0`.
 
 ## Citation
 
-For studies using the stationary LTE campaign data or reproducing Figure 4, cite Altair `v1.1.3` using its version-specific Zenodo DOI. See the [Altair v1.1.3 release notes](https://github.com/jbejart/Altair/releases/tag/v1.1.3) for citation details.
+For studies using the stationary LTE campaign data or reproducing Figure 4, cite Altair `v1.1.4` using its version-specific Zenodo DOI. See the [Altair v1.1.4 release notes](https://github.com/jbejart/Altair/releases/tag/v1.1.4) for citation details.
 
 ## License
 
@@ -156,7 +156,7 @@ Copyright © 2026 Jairo Jorge Bejar Torreblanca, Alexandra Judith Benavente Vera
 
 **Altair: A mobile crowdsensing application for cellular network coverage assessment**
 
-Manuscript for *SoftwareX* by:
+Manuscript for *SoftwareX* by the following authors.
 
 - Jairo Jorge Bejar Torreblanca
 - Alexandra Judith Benavente Vera
