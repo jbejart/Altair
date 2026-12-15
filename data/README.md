@@ -9,7 +9,7 @@ The input CSV files contain only records within the 18 scheduled two-minute meas
 | File | Contents |
 | --- | --- |
 | [altair_measurements.csv](altair_measurements.csv) | Input. One row per smartphone record within the measurement windows. The public copy omits the four user identity fields. |
-| [nemo_measurements.csv](nemo_measurements.csv) | Input. One row per reference record within the measurement windows, with local time, three radio indicators and coordinates. Semicolon-delimited. |
+| [nemo_measurements.csv](nemo_measurements.csv) | Input. One row per reference record within the measurement windows, with local time, three radio indicators and coordinates. Comma-delimited. |
 | [analyze.py](analyze.py) | Assigns observations to the static points and regenerates the three outputs below. |
 | [point_summary.csv](point_summary.csv) | 108 paired summaries: one row for each combination of 18 points and six handsets. |
 | [comparison_metrics.csv](comparison_metrics.csv) | 21 comparisons: three indicators for each handset and for the six-handset average. |
