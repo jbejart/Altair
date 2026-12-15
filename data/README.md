@@ -2,12 +2,14 @@
 
 Six Android smartphones running Altair and a Keysight Anite NEMO Invex reference system recorded LTE measurements at 18 outdoor points (P01–P18) on the Universidad Nacional de San Agustín campus in Arequipa, Peru. This directory contains the individual records used for the analysis, the Python script, and the tables and figure reported for this stationary campaign.
 
+The input CSV files contain only records within the 18 scheduled two-minute measurement windows: 2,516 Altair records and 3,321 NEMO records. Records outside these windows are not included.
+
 ## Files
 
 | File | Contents |
 | --- | --- |
-| [altair_measurements.csv](altair_measurements.csv) | Input. One row per smartphone record. The public copy omits the four user identity fields. |
-| [nemo_measurements.csv](nemo_measurements.csv) | Input. One row per reference record, with local time, three radio indicators and coordinates. Semicolon-delimited. |
+| [altair_measurements.csv](altair_measurements.csv) | Input. One row per smartphone record within the measurement windows. The public copy omits the four user identity fields. |
+| [nemo_measurements.csv](nemo_measurements.csv) | Input. One row per reference record within the measurement windows, with local time, three radio indicators and coordinates. Semicolon-delimited. |
 | [analyze.py](analyze.py) | Assigns observations to the static points and regenerates the three outputs below. |
 | [point_summary.csv](point_summary.csv) | 108 paired summaries: one row for each combination of 18 points and six handsets. |
 | [comparison_metrics.csv](comparison_metrics.csv) | 21 comparisons: three indicators for each handset and for the six-handset average. |
@@ -28,10 +30,12 @@ The script reads the two input CSVs from its own directory and writes the three 
 
 The input records carry timestamps. The script converts Altair's Unix timestamps (`timestampMs`, milliseconds UTC) to Peru local time (UTC−05:00) and reads NEMO's `Time` as local time. For each static point it selects readings from the scheduled two-minute visit, including its start and excluding its end. The 18 start times appear in point order in `STARTS` in the script. Altair readings must be labeled LTE; both systems must have numerical values for all three indicators. Each system is averaged separately at each point.
 
-| Source | Records in session file | Records used at P01–P18 | Readings per point |
+The provided CSVs have already been restricted to these windows. The script uses the timestamps to assign each record to its corresponding point.
+
+| Source | Records in provided CSV | Records used at P01–P18 | Readings per point |
 | --- | ---: | ---: | --- |
-| Altair | 4,829 | 2,516 | 20–24 per handset |
-| NEMO | 5,161 | 3,321 | 141–230 reference readings |
+| Altair | 2,516 | 2,516 | 20–24 per handset |
+| NEMO | 3,321 | 3,321 | 141–230 reference readings |
 
 ## Reading the tables
 
