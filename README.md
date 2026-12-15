@@ -87,7 +87,7 @@ The Android application code in `v1.1.0` uses a shared schema of 90 top-level fi
 
 When Altair migrates an existing local CSV to the shared header, it preserves the recorded values and leaves newly introduced fields empty. This migration applies only to local CSV files.
 
-In the public campaign data, `altair_measurements.csv` contains one row per smartphone record and omits four user identity fields. The NEMO input file uses its own column layout. Point-level averages and comparison metrics are provided separately in the output tables.
+In the public campaign data, `altair_measurements.csv` contains 2,516 smartphone records and omits four user identity fields. `nemo_measurements.csv` contains 3,321 reference records and uses its own column layout. Both input files contain only records within the 18 scheduled two-minute measurement windows. Point-level averages and comparison metrics are provided separately in the output tables.
 
 ## Basic usage
 
@@ -105,8 +105,8 @@ Six Android smartphones running Altair and a Keysight Anite NEMO Invex reference
 
 | File | Contents |
 | --- | --- |
-| [altair_measurements.csv](data/altair_measurements.csv) | Individual smartphone measurement records used as input to the analysis. |
-| [nemo_measurements.csv](data/nemo_measurements.csv) | Individual NEMO reference records in semicolon-delimited format. |
+| [altair_measurements.csv](data/altair_measurements.csv) | 2,516 individual smartphone measurement records within the 18 scheduled two-minute windows, used as input to the analysis. |
+| [nemo_measurements.csv](data/nemo_measurements.csv) | 3,321 individual NEMO reference records within the same measurement windows, in semicolon-delimited format. |
 | [analyze.py](data/analyze.py) | Python script that assigns records to the scheduled two-minute visits and generates the tables and figure. |
 | [point_summary.csv](data/point_summary.csv) | 108 rows, one per point and handset, with record counts, means, and sample standard deviations for Altair and NEMO. |
 | [comparison_metrics.csv](data/comparison_metrics.csv) | 21 comparisons covering three indicators for each handset and for the six-handset average. Reports bias, MAE, RMSE, and Pearson correlation. |
@@ -134,11 +134,11 @@ The comparison presented here covers stationary outdoor LTE measurements. Mobile
 
 ## Version
 
-Repository version `v1.1.2` includes the stationary outdoor LTE campaign records, the Python analysis script, the summary tables, Figure 4, and the accompanying documentation. The Android application code is from `v1.1.0`.
+Repository version `v1.1.3` provides the stationary outdoor LTE campaign input files restricted to the 18 scheduled two-minute measurement windows: 2,516 Altair records and 3,321 NEMO records. It also includes the Python analysis script, the summary tables, Figure 4, and the accompanying documentation. The Android application code is from `v1.1.0`.
 
 ## Citation
 
-For studies using the stationary LTE campaign data or reproducing Figure 4, cite Altair `v1.1.2` using its version-specific Zenodo DOI. See the [Altair v1.1.2 release notes](https://github.com/jbejart/Altair/releases/tag/v1.1.2) for citation details.
+For studies using the stationary LTE campaign data or reproducing Figure 4, cite Altair `v1.1.3` using its version-specific Zenodo DOI. See the [Altair v1.1.3 release notes](https://github.com/jbejart/Altair/releases/tag/v1.1.3) for citation details.
 
 ## License
 
